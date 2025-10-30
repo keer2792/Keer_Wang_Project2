@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://b7ihi7ykkpic6"]
+
+[ext_resource type="Script" uid="uid://bwilk0oudqmc4" path="res://trampoline.gd" id="1_cilbb"]
+[ext_resource type="Texture2D" uid="uid://dcap21yrv42t7" path="res://brackeys_platformer_assets/brackeys_platformer_assets/sprites/platforms.png" id="1_d0j4r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cilbb"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iocah"]
+size = Vector2(2, 6.81802)
+
+[node name="Trampoline" type="Node2D"]
+script = ExtResource("1_cilbb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_d0j4r")
+region_enabled = true
+region_rect = Rect2(0.600555, 48.1603, 15.3947, 10.2632)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-4, -3)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(4, 2)
+shape = SubResource("RectangleShape2D_cilbb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-6.77803, -0.946634)
+shape = SubResource("RectangleShape2D_iocah")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(6, -1)
+shape = SubResource("RectangleShape2D_iocah")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
